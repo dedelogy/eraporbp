@@ -1,3 +1,7 @@
 {
-  "target": "http://125.162.56.120:8154"
+  "target": "http://10.10.10.10:8154",
+  "updated": "2026-12-09",
+  "maintenance": false,
+  "message": ""
 }
+
