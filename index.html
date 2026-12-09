@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -8,478 +7,216 @@
 <title>e-Rapor | SMKBP</title>
 
 <style>
-:root {
-  --bg: #090d18;
-  --text: #f1f4ff;
-  --muted: #929bb2;
-  --glass: rgba(255,255,255,.065);
-  --border: rgba(255,255,255,.12);
-  --accent: #8b9cff;
-  --cyan: #68d9e8;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 24px;
-  font-family: Inter, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
-  color: var(--text);
-  background:
-    radial-gradient(ellipse at 15% 15%, rgba(83,103,206,.22), transparent 45%),
-    radial-gradient(ellipse at 85% 85%, rgba(35,164,184,.14), transparent 45%),
-    var(--bg);
-  overflow: hidden;
-}
-
-.glow {
-  position: fixed;
-  width: 280px;
-  height: 280px;
-  border-radius: 50%;
-  filter: blur(100px);
-  opacity: .22;
-  pointer-events: none;
-}
-
-.glow.one {
-  background: #526bff;
-  top: -130px;
-  left: -100px;
-}
-
-.glow.two {
-  background: #24c8ce;
-  bottom: -150px;
-  right: -100px;
-}
-
-.container {
-  position: relative;
-  width: 100%;
-  max-width: 420px;
-  padding: 42px 30px 30px;
-  text-align: center;
-  border: 1px solid var(--border);
-  border-radius: 28px;
-  background: var(--glass);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  box-shadow: 0 25px 80px rgba(0,0,0,.35);
-}
-
-.logo {
-  width: 62px;
-  height: 62px;
-  display: grid;
-  place-items: center;
-  margin: 0 auto 22px;
-  border-radius: 20px;
-  font-size: 27px;
-  font-weight: 700;
-  color: white;
-  background: linear-gradient(135deg, #718aff, #43c9d5);
-  box-shadow: 0 8px 35px rgba(99,139,255,.25);
-}
-
-.brand {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  color: var(--cyan);
-  margin-bottom: 10px;
-}
-
-h1 {
-  font-size: 28px;
-  margin: 0;
-  letter-spacing: -.8px;
-  font-weight: 700;
-}
-
-.subtitle {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 10px;
-  line-height: 1.7;
-}
-
-.status-box {
-  margin-top: 32px;
-  padding: 17px;
-  border-radius: 17px;
-  background: rgba(0,0,0,.19);
-  border: 1px solid rgba(255,255,255,.07);
-}
-
-.status-line {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  color: #d8def1;
-}
-
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--cyan);
-  box-shadow: 0 0 12px var(--cyan);
-  animation: pulse 1.4s infinite;
-}
-
-@keyframes pulse {
-  50% { opacity: .35; }
-}
-
-.spinner {
-  width: 17px;
-  height: 17px;
-  border: 2px solid rgba(255,255,255,.15);
-  border-top-color: var(--cyan);
-  border-radius: 50%;
-  animation: spin .8s linear infinite;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-.progress {
-  height: 3px;
-  background: rgba(255,255,255,.08);
-  margin-top: 15px;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.progress span {
-  display: block;
-  width: 35%;
-  height: 100%;
-  background: linear-gradient(90deg, #718aff, #51d4dd);
-  animation: loading 1.6s ease-in-out infinite;
-}
-
-@keyframes loading {
-  from { transform: translateX(-120%); }
-  to { transform: translateX(350%); }
-}
-
-button {
-  width: 100%;
-  border: none;
-  padding: 15px;
-  border-radius: 14px;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: .2s;
-}
-
-button:active {
-  transform: scale(.98);
-}
-
-.primary {
-  color: #101629;
-  background: linear-gradient(110deg, #a6b5ff, #74e0e5);
-  margin-top: 22px;
-}
-
-.secondary {
-  color: white;
-  background: rgba(255,255,255,.08);
-  border: 1px solid var(--border);
-  margin-top: 10px;
-}
-
-.footer {
-  margin-top: 30px;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  color: #626e87;
-}
-
-/* ERROR MODAL */
-
-.overlay {
-  position: fixed;
-  inset: 0;
-  display: none;
-  justify-content: center;
-  align-items: center;
-  padding: 22px;
-  background: rgba(3,6,14,.78);
-  backdrop-filter: blur(12px);
-  z-index: 10;
-}
-
-.overlay.show {
-  display: flex;
-  animation: appear .25s ease;
-}
-
-@keyframes appear {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.modal {
-  width: 100%;
-  max-width: 360px;
-  padding: 30px 24px;
-  text-align: center;
-  border-radius: 24px;
-  border: 1px solid rgba(255,130,130,.2);
-  background: linear-gradient(145deg, #202436, #111625);
-  box-shadow: 0 25px 80px rgba(0,0,0,.5);
-}
-
-.error-icon {
-  width: 54px;
-  height: 54px;
-  margin: 0 auto 18px;
-  display: grid;
-  place-items: center;
-  border-radius: 18px;
-  color: #ff888e;
-  font-size: 25px;
-  background: rgba(255,85,100,.12);
-}
-
-.modal h2 {
-  font-size: 17px;
-  line-height: 1.55;
-  margin: 0 0 12px;
-  color: #ffb1b5;
-}
-
-.modal p {
-  font-size: 12px;
-  line-height: 1.7;
-  color: #aab2c7;
-  margin-bottom: 22px;
-}
-
-.hidden {
-  display: none !important;
-}
-
+:root{--bg:#090d18;--text:#f1f4ff;--muted:#929bb2;--glass:rgba(255,255,255,.065);--border:rgba(255,255,255,.12);--cyan:#68d9e8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:24px;
+font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);
+background:radial-gradient(ellipse at 15% 15%,rgba(83,103,206,.22),transparent 45%),
+radial-gradient(ellipse at 85% 85%,rgba(35,164,184,.14),transparent 45%),var(--bg);overflow-x:hidden}
+.glow{position:fixed;width:280px;height:280px;border-radius:50%;filter:blur(100px);opacity:.22;pointer-events:none}
+.glow.one{background:#526bff;top:-130px;left:-100px}
+.glow.two{background:#24c8ce;bottom:-150px;right:-100px}
+.container{position:relative;width:100%;max-width:420px;padding:42px 30px 30px;text-align:center;
+border:1px solid var(--border);border-radius:28px;background:var(--glass);
+backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 25px 80px rgba(0,0,0,.35)}
+.logo{width:62px;height:62px;display:grid;place-items:center;margin:0 auto 22px;border-radius:20px;
+font-size:27px;font-weight:700;color:#fff;background:linear-gradient(135deg,#718aff,#43c9d5);box-shadow:0 8px 35px rgba(99,139,255,.25)}
+.brand{font-size:11px;font-weight:700;letter-spacing:3px;color:var(--cyan);margin-bottom:10px}
+h1{font-size:28px;margin:0;letter-spacing:-.8px;font-weight:700}
+.subtitle{color:var(--muted);font-size:13px;margin-top:10px;line-height:1.7}
+.status-box{margin-top:32px;padding:17px;border-radius:17px;background:rgba(0,0,0,.19);border:1px solid rgba(255,255,255,.07)}
+.status-line{display:flex;justify-content:center;align-items:center;gap:10px;font-size:13px;color:#d8def1}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.spinner{width:17px;height:17px;border:2px solid rgba(255,255,255,.15);border-top-color:var(--cyan);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.progress{height:3px;background:rgba(255,255,255,.08);margin-top:15px;border-radius:10px;overflow:hidden}
+.progress span{display:block;width:35%;height:100%;background:linear-gradient(90deg,#718aff,#51d4dd);animation:loading 1.6s ease-in-out infinite}
+@keyframes loading{from{transform:translateX(-120%)}to{transform:translateX(350%)}}
+.info{margin-top:14px;font-size:11px;line-height:1.7;color:var(--muted);word-break:break-all}
+button{width:100%;border:none;padding:15px;border-radius:14px;font-size:13px;font-weight:700;cursor:pointer;transition:.2s}
+button:active{transform:scale(.98)}
+.primary{color:#101629;background:linear-gradient(110deg,#a6b5ff,#74e0e5);margin-top:22px}
+.secondary{color:#fff;background:rgba(255,255,255,.08);border:1px solid var(--border);margin-top:10px}
+.footer{margin-top:30px;font-size:10px;letter-spacing:1.5px;color:#626e87}
+.overlay{position:fixed;inset:0;display:none;justify-content:center;align-items:center;padding:22px;
+background:rgba(3,6,14,.78);backdrop-filter:blur(12px);z-index:10;overflow-y:auto}
+.overlay.show{display:flex;animation:appear .25s ease}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+.modal{width:100%;max-width:360px;margin:auto;padding:30px 24px;text-align:center;border-radius:24px;
+border:1px solid rgba(255,130,130,.2);background:linear-gradient(145deg,#202436,#111625);box-shadow:0 25px 80px rgba(0,0,0,.5)}
+.error-icon{width:54px;height:54px;margin:0 auto 18px;display:grid;place-items:center;border-radius:18px;
+color:#ff888e;font-size:25px;background:rgba(255,85,100,.12)}
+.modal h2{font-size:17px;line-height:1.55;margin:0 0 12px;color:#ffb1b5}
+.modal p{font-size:12px;line-height:1.7;color:#aab2c7;margin:0 0 6px}
+.hidden{display:none !important}
 </style>
 </head>
 
 <body>
-
 <div class="glow one"></div>
 <div class="glow two"></div>
 
 <main class="container">
-
   <div class="logo">R</div>
-
   <div class="brand">SMKBP DIGITAL SERVICE</div>
-
   <h1>e-Rapor</h1>
-
-  <div class="subtitle">
-    Sistem Informasi Penilaian Akademik<br>
-    SMKBP
-  </div>
+  <div class="subtitle">Sistem Informasi Penilaian Akademik<br>SMKBP</div>
 
   <div class="status-box">
-    <div class="status-line" id="status">
-      <span class="spinner"></span>
-      <span>Memeriksa koneksi server...</span>
-    </div>
-    <div class="progress" id="progress">
-      <span></span>
-    </div>
+    <div class="status-line" id="status"></div>
+    <div class="progress" id="progress"><span></span></div>
+    <div class="info hidden" id="info"></div>
   </div>
 
-  <button class="primary hidden" id="openBtn">
-    BUKA E-RAPOR
-  </button>
+  <button class="primary hidden" id="openBtn">BUKA E-RAPOR SEKARANG</button>
+  <button class="secondary hidden" id="retryBtn">MUAT ULANG ALAMAT</button>
 
-  <button class="secondary hidden" id="retryBtn">
-    COBA LAGI
-  </button>
-
-  <div class="footer">
-    SMKBP · ACADEMIC PORTAL
-  </div>
-
+  <div class="footer">SMKBP · ACADEMIC PORTAL</div>
 </main>
 
-<!-- ERROR POPUP -->
-
-<div class="overlay" id="errorModal">
+<div class="overlay" id="modal">
   <div class="modal">
-
     <div class="error-icon">!</div>
-
-    <h2>
-      ERAPOR SEDANG TIDAK BISA DIBUKA,
-      ALAMAT IP WAN INDIEHOME TELAH BERUBAH !
-      PASTIKAN SERVER/TATA USAHA TERSAMBUNG.
-    </h2>
-
-    <p>
-      Server e-Rapor tidak dapat dihubungi atau
-      alamat tujuan belum dapat dipastikan aktif.
-      Silakan hubungi administrator sekolah.
-    </p>
-
-    <button class="primary" id="modalRetry">
-      PERIKSA KEMBALI
-    </button>
-
-    <button class="secondary" id="modalClose">
-      TUTUP
-    </button>
-
+    <h2 id="modalTitle"></h2>
+    <p id="modalText"></p>
+    <p id="modalNote"></p>
+    <button class="primary" id="modalOpen">COBA BUKA E-RAPOR</button>
+    <button class="secondary" id="modalRetry">MUAT ULANG ALAMAT</button>
+    <button class="secondary" id="modalClose">TUTUP</button>
   </div>
 </div>
 
 <script>
 const CONFIG_URL = "./config.json";
-const TIMEOUT = 7000;
+const COUNTDOWN_SEC = 3;            // hitung mundur sebelum redirect
+const CONFIG_RETRY_MS = 10000;      // ulangi jika config.json gagal dimuat
+const MAINT_POLL_MS = 30000;        // cek ulang config saat mode maintenance
+const RETURN_WINDOW_MS = 5 * 60 * 1000; // dianggap "baru kembali dari e-Rapor"
+const FLAG_KEY = "erapor_last_redirect";
+
+const $ = id => document.getElementById(id);
+const statusEl = $("status"), progressEl = $("progress"), infoEl = $("info");
+const modal = $("modal"), openBtn = $("openBtn"), retryBtn = $("retryBtn");
 
 let targetURL = "";
+let timer = null;
 
-const statusEl = document.getElementById("status");
-const progressEl = document.getElementById("progress");
-const modal = document.getElementById("errorModal");
-const openBtn = document.getElementById("openBtn");
-const retryBtn = document.getElementById("retryBtn");
+function clearTimer() { if (timer) { clearTimeout(timer); timer = null; } }
 
-function setStatus(message, loading = false) {
-  statusEl.innerHTML = loading
-    ? '<span class="spinner"></span><span>' + message + '</span>'
-    : '<span class="dot"></span><span>' + message + '</span>';
-
+function setStatus(message, loading) {
+  statusEl.innerHTML = (loading ? '<span class="spinner"></span>' : '<span class="dot"></span>') +
+                       '<span></span>';
+  statusEl.lastChild.textContent = message;
   progressEl.classList.toggle("hidden", !loading);
 }
 
-function showError() {
-  setStatus("Koneksi server tidak dapat dipastikan.");
+function showModal(title, text, note) {
+  $("modalTitle").textContent = title;
+  $("modalText").textContent = text;
+  $("modalNote").textContent = note || "";
   modal.classList.add("show");
-  openBtn.classList.remove("hidden");
-  retryBtn.classList.remove("hidden");
+}
+function hideModal() { modal.classList.remove("show"); }
+
+function showButtons(show) {
+  openBtn.classList.toggle("hidden", !show);
+  retryBtn.classList.toggle("hidden", !show);
 }
 
 function validateURL(url) {
   const parsed = new URL(url);
-
-  if (!["http:", "https:"].includes(parsed.protocol)) {
-    throw new Error("Protokol tidak valid");
-  }
-
+  if (!["http:", "https:"].includes(parsed.protocol)) throw new Error("Protokol tidak valid");
   return parsed.href;
 }
 
-async function checkServer() {
-  modal.classList.remove("show");
-  openBtn.classList.add("hidden");
-  retryBtn.classList.add("hidden");
+function readFlag() { try { return Number(sessionStorage.getItem(FLAG_KEY)) || 0; } catch (e) { return 0; } }
+function writeFlag(v) { try { v ? sessionStorage.setItem(FLAG_KEY, String(v)) : sessionStorage.removeItem(FLAG_KEY); } catch (e) {} }
 
-  setStatus("Memuat konfigurasi server...", true);
-
-  try {
-    const configResponse = await fetch(
-      CONFIG_URL + "?t=" + Date.now(),
-      { cache: "no-store" }
-    );
-
-    if (!configResponse.ok) {
-      throw new Error("Konfigurasi tidak ditemukan");
-    }
-
-    const config = await configResponse.json();
-
-    if (!config.target) {
-      throw new Error("Alamat tujuan kosong");
-    }
-
-    targetURL = validateURL(config.target);
-
-    setStatus("Memeriksa ketersediaan e-Rapor...", true);
-
-    // Timeout pemeriksaan koneksi
-    const controller = new AbortController();
-    const timeout = setTimeout(
-      () => controller.abort(),
-      TIMEOUT
-    );
-
-    try {
-      let response;
-
-      try {
-        response = await fetch(targetURL, {
-          method: "HEAD",
-          mode: "cors",
-          cache: "no-store",
-          signal: controller.signal
-        });
-      } catch (headError) {
-        if (controller.signal.aborted) throw headError;
-
-        // Fallback jika server tidak mendukung HEAD
-        response = await fetch(targetURL, {
-          method: "GET",
-          mode: "cors",
-          cache: "no-store",
-          signal: controller.signal
-        });
-      }
-
-      clearTimeout(timeout);
-
-      // Respons HTTP apa pun berarti server merespons.
-      // Termasuk 401 atau 403: server tetap terjangkau.
-      setStatus("Server merespons. Membuka e-Rapor...");
-
-      setTimeout(() => {
-        window.location.assign(targetURL);
-      }, 800);
-
-    } finally {
-      clearTimeout(timeout);
-    }
-
-  } catch (error) {
-    console.error("e-Rapor connection error:", error);
-    showError();
-  }
+function goTo() {
+  if (!targetURL) return;
+  writeFlag(Date.now());
+  window.location.assign(targetURL);
 }
 
-openBtn.addEventListener("click", () => {
-  if (targetURL) {
-    window.location.assign(targetURL);
+function showInfo(cfg) {
+  const host = new URL(targetURL).host;
+  infoEl.textContent = "Tujuan: " + host + (cfg.updated ? " · Alamat diperbarui: " + cfg.updated : "");
+  infoEl.classList.remove("hidden");
+}
+
+async function start() {
+  clearTimer();
+  setStatus("Memuat konfigurasi alamat...", true);
+
+  // 1. Muat config.json (same-origin https, tidak kena mixed content)
+  let cfg;
+  try {
+    const res = await fetch(CONFIG_URL + "?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    cfg = await res.json();
+    targetURL = validateURL(cfg.target);
+  } catch (err) {
+    console.error("Gagal memuat konfigurasi:", err);
+    setStatus("Gagal memuat konfigurasi. Mencoba lagi...", true);
+    showButtons(false);
+    timer = setTimeout(start, CONFIG_RETRY_MS);   // auto retry
+    return;
   }
-});
 
-retryBtn.addEventListener("click", checkServer);
-document.getElementById("modalRetry")
-  .addEventListener("click", checkServer);
+  showInfo(cfg);
 
-document.getElementById("modalClose")
-  .addEventListener("click", () => {
-    modal.classList.remove("show");
-  });
+  // 2. Mode maintenance / WAN down yang di-set manual lewat config.json
+  if (cfg.maintenance) {
+    setStatus("e-Rapor sedang tidak tersedia", false);
+    showModal(
+      "E-RAPOR SEDANG TIDAK TERSEDIA",
+      cfg.message || "Koneksi internet sekolah sedang bermasalah atau alamat WAN sedang berubah.",
+      "Halaman ini akan memeriksa ulang otomatis."
+    );
+    showButtons(true);
+    timer = setTimeout(start, MAINT_POLL_MS);      // auto retry sampai maintenance dimatikan
+    return;
+  }
 
-checkServer();
+  // 3. Baru saja redirect lalu kembali? Kemungkinan e-Rapor tidak terbuka.
+  const last = readFlag();
+  if (last && Date.now() - last < RETURN_WINDOW_MS) {
+    setStatus("Kembali dari e-Rapor", false);
+    showModal(
+      "E-RAPOR TIDAK TERBUKA?",
+      "Jika halaman e-Rapor tidak terbuka, kemungkinan alamat WAN sekolah sedang berubah atau koneksi sekolah sedang down.",
+      "Muat ulang alamat untuk mengambil alamat terbaru, atau hubungi administrator sekolah."
+    );
+    showButtons(true);
+    return;
+  }
+
+  // 4. Redirect otomatis dengan hitung mundur
+  hideModal();
+  showButtons(true);
+  let left = COUNTDOWN_SEC;
+  (function tick() {
+    if (left <= 0) { setStatus("Membuka e-Rapor...", true); goTo(); return; }
+    setStatus("Mengalihkan ke e-Rapor dalam " + left + " detik...", true);
+    left--;
+    timer = setTimeout(tick, 1000);
+  })();
+}
+
+function reloadAddress() { writeFlag(0); hideModal(); start(); }
+
+openBtn.addEventListener("click", () => { clearTimer(); goTo(); });
+retryBtn.addEventListener("click", reloadAddress);
+$("modalOpen").addEventListener("click", () => { clearTimer(); goTo(); });
+$("modalRetry").addEventListener("click", reloadAddress);
+$("modalClose").addEventListener("click", hideModal);
+
+// Tombol Back dari bfcache: jalankan ulang logika agar tidak terjebak loop
+window.addEventListener("pageshow", e => { if (e.persisted) start(); });
+
+start();
 </script>
-
 </body>
 </html>
+
